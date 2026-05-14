@@ -1,13 +1,18 @@
 {
   "name": "ajk-law-app",
   "version": "1.0.0",
-  "main": "server.js",
+  "main": "server.ts",
   "private": true,
   "type": "module",
-  "dependencies": {},
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.0"
+  },
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
-    "build": "echo 'build complete'"
+    "dev": "node --experimental-strip-types server.ts",
+    "start": "node dist/server.js",
+    "build": "esbuild server.ts --outfile=dist/server.js --bundle --platform=node --format=esm --packages=external"
   }
 }
