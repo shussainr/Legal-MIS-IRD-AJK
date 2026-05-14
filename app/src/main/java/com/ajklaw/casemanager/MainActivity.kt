@@ -19,6 +19,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.ajklaw.casemanager.ui.theme.AJKLawTheme
 
 import com.ajklaw.casemanager.notifications.NotificationHelper
+import com.ajklaw.casemanager.sync.SyncManager
 import com.ajklaw.casemanager.ui.LoginScreen
 import com.ajklaw.casemanager.ui.RegisterScreen
 import com.ajklaw.casemanager.ui.PasswordResetScreen
@@ -47,6 +48,7 @@ fun CaseManagerNavHost(notificationHelper: NotificationHelper) {
     val app = context.applicationContext as CaseApp
     val repository = app.repository
     val database = app.database
+    val syncManager = SyncManager(context)
 
     val authViewModel: AuthViewModel = viewModel(
         factory = object : ViewModelProvider.Factory {
@@ -93,7 +95,7 @@ fun CaseManagerNavHost(notificationHelper: NotificationHelper) {
                     key = user.email,
                     factory = object : ViewModelProvider.Factory {
                         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                            return CaseListViewModel(repository, user.email) as T
+                            return CaseListViewModel(repository, user.email, syncManager) as T
                         }
                     }
                 )

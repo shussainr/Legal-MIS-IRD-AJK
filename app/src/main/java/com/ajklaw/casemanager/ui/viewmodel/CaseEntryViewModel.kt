@@ -162,25 +162,9 @@ class CaseEntryViewModel(
 
     fun deleteCase(onSuccess: () -> Unit) {
         viewModelScope.launch {
-            val case = LegalCase(
-                id = _caseId.value ?: 0,
-                userId = userId,
-                caseNumber = _caseNumber.value,
-                caseYear = _caseYear.value,
-                title = _title.value,
-                forumTier = _forumTier.value,
-                judgeName = _judgeName.value,
-                caseType = _caseType.value,
-                filingDate = _filingDate.value,
-                nextHearingDate = _nextHearingDate.value,
-                status = _status.value,
-                officeNotes = _officeNotes.value,
-                urgencyStatus = _urgencyStatus.value,
-                reminderSet = _reminderSet.value,
-                reminderMinutes = _reminderMinutes.value
-            )
-            repository.deleteCase(case)
-            notificationHelper.cancelReminder(case.id)
+            val id = _caseId.value ?: 0
+            repository.softDeleteCase(id)
+            notificationHelper.cancelReminder(id)
             onSuccess()
         }
     }

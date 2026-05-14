@@ -5,7 +5,7 @@ import androidx.room.*
 import com.ajklaw.casemanager.model.CaseStatus
 import com.ajklaw.casemanager.model.CourtTier
 
-@Database(entities = [LegalCase::class, Attachment::class, User::class], version = 1, exportSchema = false)
+@Database(entities = [LegalCase::class, Attachment::class, User::class], version = 2, exportSchema = false)
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun caseDao(): CaseDao
@@ -21,7 +21,9 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "ajk_law_database"
-                ).build()
+                )
+                    .fallbackToDestructiveMigration()
+                    .build()
                 INSTANCE = instance
                 instance
             }

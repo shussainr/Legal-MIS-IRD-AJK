@@ -33,7 +33,10 @@ data class LegalCase(
     val officeNotes: String,
     val urgencyStatus: String,
     val reminderSet: Boolean = false,
-    val reminderMinutes: Int = 60 // Default 1 hour before
+    val reminderMinutes: Int = 60, // Default 1 hour before
+    val isSynced: Boolean = false,
+    val lastUpdated: Long = System.currentTimeMillis(),
+    val isDeleted: Boolean = false
 )
 
 @Entity(
@@ -54,5 +57,8 @@ data class Attachment(
     val title: String,
     val filePath: String,
     val uploadDate: Long,
-    val fileType: String // e.g., "PDF", "IMAGE"
+    val fileType: String, // e.g., "PDF", "IMAGE"
+    val isSynced: Boolean = false,
+    val lastUpdated: Long = System.currentTimeMillis(),
+    val isDeleted: Boolean = false
 )

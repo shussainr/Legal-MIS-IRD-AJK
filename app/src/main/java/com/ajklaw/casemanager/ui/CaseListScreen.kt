@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -26,6 +27,10 @@ import com.ajklaw.casemanager.ui.theme.*
 import com.ajklaw.casemanager.ui.viewmodel.CaseListViewModel
 import java.text.SimpleDateFormat
 import java.util.*
+
+import com.ajklaw.casemanager.util.NetworkUtils
+import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.Sync
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,6 +42,17 @@ fun CaseListScreen(
     val cases by viewModel.cases.collectAsState()
     val searchQuery by viewModel.searchQuery.collectAsState()
     val selectedTier by viewModel.selectedTier.collectAsState()
+    val unsyncedCount by viewModel.unsyncedCount.collectAsState()
+    val context = LocalContext.current
+    val isOnline = remember { mutableStateOf(NetworkUtils.isOnline(context)) }
+
+    // Periodically check online status (simple way for this app)
+    LaunchedEffect(Unit) {
+        while(true) {
+            isOnline.value = NetworkUtils.isOnline(context)
+            kotlinx.coroutines.delay(5000)
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -61,6 +77,24 @@ fun CaseListScreen(
                         )
                     }
                 },
+                actions = {
+                    if (unsyncedCount > 0) {
+                        Box {
+                            IconButton(onClick = viewModel::triggerSync) {
+                                Icon(Icons.Default.Sync, contentDescription = "Sync Now", tint = Blue600)
+                            }
+                            Surface(
+                                modifier = Modifier.size(16.dp).align(Alignment.TopEnd),
+                                color = Color.Red,
+                                shape = androidx.compose.foundation.shape.CircleShape
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Text(unsyncedCount.toString(), color = Color.White, fontSize = 8.sp, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
             )
         },
@@ -79,6 +113,22 @@ fun CaseListScreen(
         containerColor = Slate50
     ) { padding ->
         Column(modifier = Modifier.padding(padding).fillMaxSize()) {
+            if (!isOnline.value) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth().height(32.dp),
+                    color = Slate700
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Icon(Icons.Default.CloudOff, contentDescription = null, tint = Color.White, modifier = Modifier.size(14.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text("OFFLINE MODE - CHANGES SAVED LOCALLY", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
             // Search Bar
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -188,12 +238,23 @@ fun CaseItem(legalCase: LegalCase, onClick: () -> Unit) {
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = legalCase.title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = Slate900
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = legalCase.title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = Slate900,
+                    modifier = Modifier.weight(1f)
+                )
+                if (!legalCase.isSynced) {
+                    Icon(
+                        imageVector = Icons.Default.Sync,
+                        contentDescription = "Not Synced",
+                        modifier = Modifier.size(12.dp),
+                        tint = Slate400
+                    )
+                }
+            }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = "Judge: ${legalCase.judgeName}",
