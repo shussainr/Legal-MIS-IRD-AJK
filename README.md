@@ -1,11 +1,35 @@
-<div align="center">
+# AJK Court Case Manager (Android)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+This is a production-ready Android application for lawyers and legal clerks in Azad Jammu & Kashmir (AJK).
 
-  <h1>Built with AI Studio</h2>
+## Features
+- **AJK Court Hierarchy**: Categorize and filter cases by AJK Shariat Court, High Court, Supreme Court, etc.
+- **Case Management**: Track case numbers, titles, judges, dates, and status.
+- **Document Attachments**: Securely upload PDF documents, Gallery images, and Camera captures.
+- **Local Storage**: Uses Room Database for offline-first data management.
+- **Modern UI**: Built with Jetpack Compose following Material 3 design.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Technical Stack
+- **Language**: Kotlin
+- **UI**: Jetpack Compose
+- **Database**: Room
+- **Architecture**: MVVM + Clean Architecture
+- **Navigation**: Compose Navigation
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Build Instructions
+1. Open this project in **Android Studio**.
+2. Ensure you have the **Android SDK 36** installed.
+3. Sync Project with Gradle Files.
+4. Run on an Emulator or Physical Device (API 26+).
 
-</div>
+## File Structure
+- `app/src/main/java/com/ajklaw/casemanager/data`: Room Database, Entities, and DAOs.
+- `app/src/main/java/com/ajklaw/casemanager/model`: Enums and data models.
+- `app/src/main/java/com/ajklaw/casemanager/repository`: Case repository for data access.
+- `app/src/main/java/com/ajklaw/casemanager/ui/viewmodel`: ViewModels for state management.
+- `app/src/main/java/com/ajklaw/casemanager/ui`: Jetpack Compose screens.
+- `app/src/main/AndroidManifest.xml`: App configuration and permissions.
+
+## Permissions
+- Camera (for document scanning)
+- Read Media Images (for gallery access)

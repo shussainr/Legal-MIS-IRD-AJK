@@ -1,0 +1,9 @@
+{
+  "name": "ajk-law-android-source",
+  "version": "1.0.0",
+  "description": "Android source code for AJK Court Case Manager",
+  "scripts": {
+    "dev": "echo 'This is an Android project. Export as ZIP to use in Android Studio.' && sleep 1000",
+    "build": "echo 'Android build managed via Gradle.'"
+  }
+}

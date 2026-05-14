@@ -1,0 +1,13 @@
+{
+  "name": "AJK Law - Court Case Manager",
+  "description": "A production-ready Android application for lawyers and legal clerks in Azad Jammu & Kashmir, Muzaffarabad. Features case management across AJK court hierarchies, Room database for local storage, and secure document attachments (PDF/Images/Camera).",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "Android Development",
+    "Room Database",
+    "Jetpack Compose",
+    "Clean Architecture"
+  ]
+}
